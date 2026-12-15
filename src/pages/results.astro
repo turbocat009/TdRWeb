@@ -2,12 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import RedButton from "../components/redButton.astro";
 import GreenButton from "../components/greenButton.astro";
-import Share from "../components/share.astro";
 
 import { questions } from "../consts/questions";
 ---
 <Layout title="Resultats">
-    <Share />
     <main id="main">
         <h1>Els teus resultats</h1>
         <div class="containter1">
@@ -19,7 +17,8 @@ import { questions } from "../consts/questions";
                 <p>∞ incorrectes</p>
                 <p>∞ no resposta</p>
             </div>
-        </div>
+        </div>            
+        <RedButton text="Acabar" onPress="end" />
         <div style="display: none;">
             <h3>
                 Ens seria de molta ajuda que ens compartissis els teus resultats
@@ -51,8 +50,14 @@ import { questions } from "../consts/questions";
         window.location.href = "https://www.google.com";
     }
 
+    function end() {
+        sessionStorage.removeItem("results");
+        window.location.href = "https://www.google.com";
+    }
+
     function getResults() {
         const results = sessionStorage.getItem("results");
+        console.log(results)
         if (results) {
             const parsedResults = JSON.parse(results);
             console.log(parsedResults);
@@ -83,10 +88,10 @@ import { questions } from "../consts/questions";
     }
 
     document.addEventListener("red-button:press", async (event) => {
-        if (event instanceof CustomEvent && event.detail === "exit") {
+        if (event instanceof CustomEvent && event.detail === "end") {
             main?.classList.add("fade-out");
             await new Promise((resolve) => setTimeout(resolve, 500));
-            leave();
+            end();
         }
     });
 </script>
