@@ -8,8 +8,6 @@ The test is available in Catalan and contains 12 questions. At the end, the resu
 
 - [Astro](https://astro.build/) - pages and static site rendering
 - [React](https://react.dev/) - available for interactive UI components
-- [Tailwind CSS](https://tailwindcss.com/) - utility-first styling integration
-- [Supabase](https://supabase.com/) - project data configuration
 - TypeScript
 
 ## Requirements
@@ -32,22 +30,9 @@ The test is available in Catalan and contains 12 questions. At the end, the resu
    pnpm install
    ```
 
-3. Create the local environment file:
-
-   ```sh
-   cp .env.example .env
-   ```
-
-4. Add your Supabase project values to `.env`:
-
-   ```env
-   PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-   PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-   ```
-
    These variables are exposed to the browser as public configuration. Never place a Supabase service-role key or another secret in a `PUBLIC_` variable.
 
-5. Start the development server:
+3. Start the development server:
 
    ```sh
    pnpm dev
@@ -80,7 +65,6 @@ src/
 ├── lib/         # Supabase client configuration
 ├── pages/       # Introduction, test, and results pages
 └── styles/      # Global styles
-.env.example    # Example public environment variables
 astro.config.mjs
 package.json
 pnpm-lock.yaml
